@@ -1,0 +1,8 @@
+category,activity,pdu_rule,cap_per_cycle,claimed_pdus,start_date,end_date,evidence,notes
+Technical Society Participation,INCOSE membership,5 PDU/year,15,,,,"membership record","one row per membership year"
+Technical Society Participation,Conference attendance,sessions attended x 1 PDU/hour,72,,,,"conference program","SE content only; business meetings do not count"
+Technical Society Participation,Chapter meeting presentation,1 PDU/hour,30,,,,"chapter agenda","main agenda item must be an engineering presentation"
+Technical Society Participation,Program committee or paper review,1 PDU/hour of effort,no limit,,,,"review invitation or committee list","uncapped: the highest-yield line"
+SE Course Work & Publication,Published paper,5 PDU/article,no limit,,,,"proceedings entry or DOI","first publication only"
+SE Course Work & Publication,Course or tutorial attended,1 PDU/hour,no limit,,,,"course record","includes conference tutorials"
+SE Job Function Participation,Designated lead systems engineer,15 PDU/year,45,,,,"employer statement","only if it is the actual role"

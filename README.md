@@ -15,7 +15,9 @@ verification method per requirement, named risks, and flagged assumptions. See
 
 | Path | Contents |
 | ---- | -------- |
-| `skill/SKILL.md` | The skill: triggers, task→section routing, the 30-process ISO/IEC/IEEE 15288 map, doctrine capsule, artifact verification checklist |
+| `skill/SKILL.md` | Compact routing core: triggers, topic routing, procedure, doctrine capsule, and artifact verification checklist |
+| `skill/references/` | Topical sections for SE foundations, requirements and architecture, project life cycle, the 30-process ISO/IEC/IEEE 15288 map, V&V, specialty engineering and tailoring, digital-thread identity, and SEP renewal |
+| `skill/templates/pdu-log.csv` | Starter SEP professional-development-unit log |
 | `scripts/epub_chapter_extract.py` | EPUB → per-chapter markdown extractor, so you can build your own reference corpus from a legitimately obtained copy of the handbook (MIT) |
 
 **No content from the INCOSE Systems Engineering Handbook is distributed here.**
@@ -27,10 +29,13 @@ the 8-word n-gram level: zero prose matches (title + section-number citations on
 ## Install (Hermes Agent)
 
 ```bash
-cp -r skill ~/.hermes/skills/sep-systems-engineering
+mkdir -p ~/.hermes/skills/sep-systems-engineering
+cp -a skill/. ~/.hermes/skills/sep-systems-engineering/
 ```
 
-For other agent frameworks, copy `skill/SKILL.md` wherever your skill loader reads from.
+For other agent frameworks, copy the whole `skill/` directory wherever your skill
+loader reads skills from; the core routes to its sibling `references/` and
+`templates/` directories.
 
 ## Build the reference corpus (recommended, optional)
 
@@ -43,9 +48,9 @@ copy of the book:
 # 0) obtain the INCOSE Systems Engineering Handbook 5th edition (buy it from Wiley/INCOSE)
 # 1) unpack to EPUB if needed (DRM-free source; this tool reads standard EPUB)
 python3 scripts/epub_chapter_extract.py "handbook.epub" corpus/
-# 2) point the skill at the chapter texts (default in SKILL.md: ~/proj/csep/summary/)
+# 2) point the skill at the chapter texts (default in SKILL.md: ~/proj/incose-handbook/summary/)
 #    — adjust the paths in your local copy of the skill, or copy corpus/text/*.md
-#    to ~/proj/csep/text and write your own summaries into ~/proj/csep/summary
+#    to ~/proj/incose-handbook/text and write your own summaries into ~/proj/incose-handbook/summary
 ```
 
 Summarize each chapter into `summary/NN-chapter-title.md` (one agent-delegated pass per
